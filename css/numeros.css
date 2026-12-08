@@ -1,3 +1,5 @@
+/* Seção Números: grade com o total de animais, preenchida por
+   js/modules/fetchAnimais.js a partir de animaisapi.json. */
 .numeros-grid{
     grid-column: 2 / 4;
     display: grid;
@@ -15,7 +17,7 @@
 }
 
 .numeros-grid h3{
-    font-family: "PLayfair Display SC";
+    font-family: "Playfair Display SC";
     font-size: 2rem;
     margin-bottom: .5rem;
 }

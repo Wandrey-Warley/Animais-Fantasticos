@@ -1,4 +1,7 @@
-// Script principal que importa todos os modulos e os inicializa
+// Script principal: importa todos os módulos e os inicializa.
+// Ponto de entrada do webpack (ver webpack.config.js) — o bundle gerado
+// é main.js, carregado por index.html. SlideNav vem de slide.js;
+// js/modules/slideNav.js está vazio e não é usado por nada.
 import ScrollSuave from './modules/scroll-suave.js';
 import Accordion from './modules/accordion.js';
 import TabNav from './modules/tabNav.js';

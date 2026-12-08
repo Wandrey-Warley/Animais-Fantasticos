@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fetch — exercício: busca de CEP, preço do Bitcoin e piada do Chuck Norris via APIs.">
     <title>Fetch</title>
 </head>
 <body>
     <form action="" id="buscaCep">
         <label for="cep">CEP</label>
         <input type="text" name="cep" id="cep">
-        <input type="button" class="button" value="Buscar Cep">
+        <input type="button" class="button" value="Buscar CEP">
     </form>
     <div class="resultado"></div>
     <div>
@@ -20,7 +21,7 @@
     <div>
         <h2>Piada Chuck Norris</h2>
         <p class="piada"></p>
-        <button id="nextJoke">Proxima</button>
+        <button id="nextJoke">Próxima</button>
     </div>
     <style>
         label, input{
@@ -61,7 +62,7 @@
         btnCep.addEventListener('click', handleClick);
 
         function handleClick(event){
-            if(inputCep.value.length == 8){
+            if(inputCep.value.length === 8){
                 event.preventDefault();
                 buscaCep(inputCep.value);
             }
@@ -96,16 +97,16 @@
         const piada = document.querySelector('.piada');
         const btnNextJoke = document.getElementById('nextJoke');
 
-        btnNextJoke.addEventListener('click', serchJoke);
+        btnNextJoke.addEventListener('click', searchJoke);
 
-        function serchJoke (){
+        function searchJoke (){
             fetch('https://api.chucknorris.io/jokes/random')
             .then(response => response.json()
             .then(body => {
                 piada.innerText = body.value;
             }))
         }
-        serchJoke();
+        searchJoke();
 
     </script>
 </body>

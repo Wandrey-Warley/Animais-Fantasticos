@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario</title>
+    <meta name="description" content="Formulário — exercício: validação de campos com a API de validação do navegador.">
+    <title>Formulário</title>
 </head>
 <body>
     <form name="contato" id="contato">
         <label for="nome">Nome</label>
-        <Input id="nome"  name="nome" type="text" required></Input>
+        <input id="nome"  name="nome" type="text" required></input>
         <span class='erro'></span>
         <label for="email">E-mail</label>
-        <Input id="email" name="email" type="email" required></Input>
+        <input id="email" name="email" type="email" required></input>
         <span class='erro'></span>
         <label for="mensagem">Mensagem</label>
         <textarea id="mensagem" name="mensagem" ></textarea>
@@ -21,11 +22,11 @@
             <option value="blue">Azul</option>
             <option value="red">Vermelho</option>
         </select>
-        <input type="color">
-        <input type="date">
-        <input type="number">
-        <input type="range">
-        <input type="password">
+        <input type="color" aria-label="Cor">
+        <input type="date" aria-label="Data">
+        <input type="number" aria-label="Número">
+        <input type="range" aria-label="Faixa">
+        <input type="password" aria-label="Senha">
         <label for="identidade">Possui identidade?</label>
         <input type="checkbox" value="identidade" id="identidade">
         <label for="casado">Casado?</label>
@@ -41,10 +42,8 @@
         contato.addEventListener('change', handleChange);
         
         function handleChange (event){
-            console.log(event.target.name);
             dados[event.target.name] = event.target.value;
             
-            console.log(event.target.value);
             document.body.style.backgroundColor = event.target.value;
             const target = event.target;
             if(target.checkValidity() && target.classList.contains('invalido')) { 
@@ -56,7 +55,6 @@
             }
         };
 
-        console.log(contato.elements.nome.value);
 
     </script>
     <style>
@@ -64,7 +62,6 @@
             display: block;
             font-family: Arial;
             font-weight: bold;
-            margin-bottom: .5rem;
             margin-bottom: 1rem;
         }
         form{

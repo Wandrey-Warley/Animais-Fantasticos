@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coutdown</title>
+    <meta name="description" content="Countdown — exercício: escolha uma data e veja a contagem regressiva em dias, horas, minutos e segundos.">
+    <title>Countdown</title>
 </head>
 <body>
     <div class="card">
-        <h1>Coutdown</h1>
+        <h1>Countdown</h1>
         <div>
             <label for="date">Informe a Data</label>
-            <input type="date" data-input="date">
+            <input type="date" id="date" data-input="date">
             <div data-display></div>
         </div>
     </div>
@@ -67,7 +68,7 @@
     </style>
 
     <script type="module">
-        class Coutdown {
+        class Countdown {
             constructor(futureDate){
                 this.futureDate = futureDate;
             }
@@ -108,24 +109,27 @@
 
         const inputDate = document.querySelector('[data-input="date"]');
         const displayDate = document.querySelector('[data-display]');
-        // console.log(inputDate);
+        let countdownTimer;
         inputDate.addEventListener('change', handleChangeDate);
 
         function handleChangeDate(event){
-            setInterval(() => {
-                const coutdownFor = new Coutdown(event.target.value + ' 00:00:00');
-                // const days = coutdownFor._days;
-                // const hours = coutdownFor._hours;
-                // const minutes = coutdownFor._minutes;
-                // const seconds = coutdownFor._seconds;
-                const total = coutdownFor._total;
+            // Trocar a data sem limpar o intervalo anterior empilhava timers.
+            clearInterval(countdownTimer);
+            // Atualiza a contagem 1x por segundo (antes era 0ms: loop sem pausa).
+            countdownTimer = setInterval(() => {
+                const countdownFor = new Countdown(event.target.value + ' 00:00:00');
+                // const days = countdownFor._days;
+                // const hours = countdownFor._hours;
+                // const minutes = countdownFor._minutes;
+                // const seconds = countdownFor._seconds;
+                const total = countdownFor._total;
                 displayDate.innerText = 
                 `Dias: ${total.days} - ${total.hours}:${total.minutes}:${total.seconds}`;
-            },);
+            }, 1000);
             displayDate.classList.add('active');
         }
 
-        // const diasParaNatal = new Coutdown('24 December 2021 23:59:59 GMT-0300');
+        // const diasParaNatal = new Countdown('24 December 2021 23:59:59 GMT-0300');
         // console.log(diasParaNatal._timeStampDiff)
         // console.log(diasParaNatal._days);
         // console.log(diasParaNatal._hours);

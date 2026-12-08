@@ -15,8 +15,12 @@ export default class ScrollSuave {
   scrollToSection(event) {
     event.preventDefault();
     const href = event.currentTarget.getAttribute('href');
+    // "#" sozinho ou um alvo inexistente quebrava aqui:
+    // querySelector('#') lança erro e o clique morria. Sem alvo válido,
+    // não há para onde rolar — só ignora o clique.
+    if (!href || href === '#') return;
     const section = document.querySelector(href);
-    section.scrollIntoView(this.options);
+    if (section) section.scrollIntoView(this.options);
   }
 
   addLinkEvent() {

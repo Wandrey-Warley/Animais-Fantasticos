@@ -1,5 +1,6 @@
-// Essa função cria uma caixa que segue o mouse enquanto ele esta sobre o mapa*/
-export default class initTooltip {
+// Tooltip: caixa que segue o mouse enquanto ele está sobre o elemento
+// (no site, o mapa). O texto vem do aria-label do elemento.
+export default class Tooltip {
   constructor(tooltip) {
     this.tooltips = document.querySelectorAll(tooltip);
 

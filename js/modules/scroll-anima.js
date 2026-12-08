@@ -1,6 +1,6 @@
 import debounce from './debounce.js';
 
-// Essa função faz a section aparecerem da esquerda para a direita animadas
+// Animação de scroll: as seções surgem da esquerda ao entrar na tela.
 export default class ScrollAnima {
   constructor(sections) {
     this.sections = document.querySelectorAll(sections);

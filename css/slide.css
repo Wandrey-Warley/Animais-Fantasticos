@@ -1,3 +1,6 @@
+/* Galeria (slide): o `button { display: none; }` abaixo é um reset —
+   os botões que devem aparecer (.arrow-nav button, .fechar) têm regras
+   mais específicas e passam por cima dele. Não remover sem checar. */
 img:hover, button:hover{
   cursor: pointer;
 }

@@ -1,6 +1,4 @@
-// import initAnimaNumeros from "./animaNumeros";
-
-// Essa função alterna os textos da section ao clicar nas imagens
+// Abas dos animais: clicar numa imagem da lista mostra a descrição dela.
 export default class TabNav {
   constructor(menu, content) {
     this.tabMenu = document.querySelectorAll(menu);

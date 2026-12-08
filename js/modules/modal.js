@@ -1,12 +1,12 @@
-// Essa função cria um menu de login em formato modal ao clicar em Login
+// Modal de login: abre ao clicar em Login e fecha no botão X ou ao
+// clicar fora da caixa do modal.
 export default class Modal {
   constructor(botaoAbrir, botaoFechar, containerModal) {
     this.botaoAbrir = document.querySelector(botaoAbrir);
     this.botaoFechar = document.querySelector(botaoFechar);
     this.containerModal = document.querySelector(containerModal);
 
-    // bind diz ao callback para
-    // fazer referencia ao objeto da class
+    // bind: faz os callbacks enxergarem este objeto (this) da classe.
     this.eventToggleModal = this.eventToggleModal.bind(this);
     this.clickFora = this.clickFora.bind(this);
   }

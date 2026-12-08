@@ -1,4 +1,4 @@
-// Essa função faz o FAQ funcionar em forma de accordeon
+// Accordion do FAQ: clicar na pergunta (dt) mostra/esconde a resposta (dd).
 export default class Accordion {
   constructor(list) {
     this.accordionLista = document.querySelectorAll(list);

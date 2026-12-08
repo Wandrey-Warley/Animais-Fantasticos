@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animais</title>
+    <meta name="description" content="Animais Fantásticos — site interativo sobre animais, com FAQ, galeria, números e contato.">
+    <title>Animais Fantásticos</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap" rel="stylesheet">
@@ -15,40 +15,42 @@
     </script>
 </head>
 <body>
+  <!-- ========== Conteúdo principal ========== -->
   <div class="grid-container"> 
     <nav class="menu " data-menu="suave" id="menu">
       <button data-menu="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <ul data-menu="list" >
             <li><a href="#animais">Animais</a></li>
             <li data-dropdown>
-              <a href="sobre.html">Sobre</a>
+              <a href="#">Sobre</a>
               <ul class="dropdown-menu">
-                <li><a href="empresa.html">EMPRESA</a></li>
-                <li><a href="empresa.html">Equipe</a></li>
-                <li><a href="empresa.html">Socios</a></li>
-                <li><a href="empresa.html">Investidores</a></li>
-                <li><a href="./pages/cronometro.html">Cronometro</a></li>
-                <li><a href="./pages/formulario.html">Fórmulario</a></li>
+                <li><a href="#">EMPRESA</a></li>
+                <li><a href="#">Equipe</a></li>
+                <li><a href="#">Sócios</a></li>
+                <li><a href="#">Investidores</a></li>
+                <li><a href="./pages/cronometro.html">Cronômetro</a></li>
+                <li><a href="./pages/formulario.html">Formulário</a></li>
                 <li><a href="./pages/buttonCreator.html">Button Creator</a></li>
                 <li><a href="./pages/fetch.html">Fetch</a></li>
-                <li><a href="./pages/coutdown.html">Coutdown</a></li>
+                <li><a href="./pages/coutdown.html">Countdown</a></li>
               </ul>
             </li>
-            <li><a href="#faq">Faq</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contato">Contato</a></li>
-            <li><a href="login.html" data-modal="abrir">Login <span class="arrow-black"></span></a></li>
+            <li><a href="#menu" data-modal="abrir">Login <span class="arrow-black"></span></a></li>
         </ul>
     </nav>
     
+    <!-- ========== Animais: lista + descrição em abas ========== -->
     <section class="grid-section animais ativo" data-anime="scroll" id="animais">
         <h1 class="titulo">Animais Fantasticos</h1>
         <ul class="animais-lista" data-tab='menu'>
             <li><img src="img/imagem1.jpg" alt="Raposa"></li>
-            <li><img src="img/imagem2.jpg" alt="Esquilo"></li>
-            <li><img src="img/imagem3.jpg" alt="Urso"></li>
-            <li><img src="img/imagem4.jpg" alt="Lobo"></li>
-            <li><img src="img/imagem5.jpg" alt="Macaco"></li>
-            <li><img src="img/imagem6.jpg" alt="Leão"></li>
+            <li><img src="img/imagem2.jpg" loading="lazy" alt="Esquilo"></li>
+            <li><img src="img/imagem3.jpg" loading="lazy" alt="Urso"></li>
+            <li><img src="img/imagem4.jpg" loading="lazy" alt="Lobo"></li>
+            <li><img src="img/imagem5.jpg" loading="lazy" alt="Macaco"></li>
+            <li><img src="img/imagem6.jpg" loading="lazy" alt="Leão"></li>
         </ul>
         <div class="animais-descricao" data-tab='content'>
             <section data-anime='show-right'>
@@ -106,6 +108,7 @@
           </div>
         </section>
       
+        <!-- ========== FAQ (accordion) ========== -->
         <section class="grid-section faq" data-anime="scroll" id="faq">
           <h1 class="titulo">FAQ</h1>
           <dl class="faq-lista" data-anime="accordion">
@@ -120,41 +123,44 @@
           </dl>
         </section>
 
+        <!-- ========== Galeria (slide com miniaturas) ========== -->
         <section class="grid-section galeria" data-anime="scroll">
           <ul class="custom-controls">
-            <li><img src="img/slide/foto1-thumb.jpg" alt=""></li>
-            <li><img src="img/slide/foto2-thumb.jpg" alt=""></li>
-            <li><img src="img/slide/foto3-thumb.jpg" alt=""></li>
-            <li><img src="img/slide/foto4-thumb.jpg" alt=""></li>
-            <li><img src="img/slide/foto5-thumb.jpg" alt=""></li>
-            <li><img src="img/slide/foto6-thumb.jpg" alt=""></li>
+            <li><img src="img/slide/foto1-thumb.jpg" alt="Miniatura 1 da galeria" loading="lazy"></li>
+            <li><img src="img/slide/foto2-thumb.jpg" alt="Miniatura 2 da galeria" loading="lazy"></li>
+            <li><img src="img/slide/foto3-thumb.jpg" alt="Miniatura 3 da galeria" loading="lazy"></li>
+            <li><img src="img/slide/foto4-thumb.jpg" alt="Miniatura 4 da galeria" loading="lazy"></li>
+            <li><img src="img/slide/foto5-thumb.jpg" alt="Miniatura 5 da galeria" loading="lazy"></li>
+            <li><img src="img/slide/foto6-thumb.jpg" alt="Miniatura 6 da galeria" loading="lazy"></li>
           </ul>
           <div class="wrapper">
             <ul class="slide">
-              <li><img src="img/slide/foto1.jpg" alt=""></li>
-              <li><img src="img/slide/foto2.jpg" alt=""></li>
-              <li><img src="img/slide/foto3.jpg" alt=""></li>
-              <li><img src="img/slide/foto4.jpg" alt=""></li>
-              <li><img src="img/slide/foto5.jpg" alt=""></li>
-              <li><img src="img/slide/foto6.jpg" alt=""></li>
+              <li><img src="img/slide/foto1.jpg" alt="Foto 1 da galeria" loading="lazy"></li>
+              <li><img src="img/slide/foto2.jpg" alt="Foto 2 da galeria" loading="lazy"></li>
+              <li><img src="img/slide/foto3.jpg" alt="Foto 3 da galeria" loading="lazy"></li>
+              <li><img src="img/slide/foto4.jpg" alt="Foto 4 da galeria" loading="lazy"></li>
+              <li><img src="img/slide/foto5.jpg" alt="Foto 5 da galeria" loading="lazy"></li>
+              <li><img src="img/slide/foto6.jpg" alt="Foto 6 da galeria" loading="lazy"></li>
             </ul>
           </div>
           <div class="arrow-nav">
             <button class="prev">Anterior</button>
             <div class="space"></div>
-            <button class="next">Proximo</button>
+            <button class="next">Próximo</button>
           </div>
         </section>
 
+        <!-- ========== Números (preenchidos via fetch de animaisapi.json) ========== -->
         <section class="grid-section numeros" data-anime="scroll">
           <h1 class="titulo">Números</h1>
           <div class="numeros-grid"></div>
         </section>
       
+        <!-- ========== Contato ========== -->
         <section class="grid-section contato" data-anime="scroll" id="contato">
           <h1 class="titulo">Contato</h1>
           <div class="mapa" data-tooltip aria-label="Endereço proximo ao estacionamento">
-            <img src="img/mapa.png" alt="Mapa do local">
+            <img src="img/mapa.png" alt="Mapa do local" loading="lazy">
           </div>
           <ul class="dados">
             <li>wandrey@gmail.com</li>
@@ -175,19 +181,22 @@
         
       </div>
     
+      <!-- ========== Modal de login (aberto pelo link Login do menu) ========== -->
       <section class="modal-container" data-modal="container">
         <div class="modal">
           <button data-modal="fechar" class="fechar"></button> 
           <form action="" class="form">
             <label for="email">E-mail</label>
-            <input type="text" for="email" id="email">
+            <input type="email" id="email" name="email" required>
             <label for="senha">Senha</label>
-            <input type="password" for="senha" id="senha">
+            <input type="password" id="senha" name="senha" required>
             <button type="submit">Salvar</button>
           </form>
         </div>
       </section>
       
+      <!-- main.js é o bundle gerado pelo webpack a partir de js/script.js.
+           Scripts type="module" já são adiados (deferred) por padrão. -->
       <script type="module" src="./main.js"></script>
 </body>
 </html>

@@ -1,3 +1,6 @@
+/* Animais Fantásticos — folha principal.
+   Ela só importa os demais arquivos; cada componente tem seu próprio CSS.
+   Ordem importa: global.css (base/reset) vem primeiro. */
 @import 'global.css';
 @import 'modal.css';
 @import 'tooltip.css';

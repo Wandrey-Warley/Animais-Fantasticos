@@ -13,8 +13,7 @@ export default class DropdownMenu {
     this.activeDropdownMenu = this.activeDropdownMenu.bind(this);
   }
 
-  // Ativa o dropdownmenu e adiciona
-  // a função que observa o clique fora dele
+  // Ativa o dropdown e passa a observar o clique fora dele, para fechar.
   activeDropdownMenu(event) {
     event.preventDefault();
     const element = event.currentTarget;

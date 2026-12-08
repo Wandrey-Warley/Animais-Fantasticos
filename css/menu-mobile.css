@@ -1,3 +1,5 @@
+/* Menu mobile (até 700px): o botão Menu só aparece aqui; no desktop
+   o menu é a lista horizontal. Controlado por js/modules/menuMobile.js. */
 [data-menu = "button"] {
     display: none;
 }

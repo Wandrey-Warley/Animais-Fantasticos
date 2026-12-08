@@ -1,3 +1,5 @@
+/* Menu dropdown do item Sobre: abre no hover (desktop) ou no clique
+   (classe .active, via js/modules/dropDownMenu.js). */
 [data-dropdown]{
     position: relative;
 }
@@ -22,7 +24,7 @@
 }
 .dropdown-menu {
     position: absolute;
-    top: 38;
+    top: 38px;
     background: #E54;
     border: 2px solid #333;
     z-index: 200;

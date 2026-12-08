@@ -1,8 +1,8 @@
 import AnimaNumeros from './animaNumeros.js';
 
 export default function fetchAnimais(url, target) {
-  // Somente para navegadores mais atualizadosa
-  // Cria a div contendo informaçoes
+  // Só funciona em navegadores com fetch e MutationObserver.
+  // Cria a div com as informações de uma espécie
   // com o total de animais
   function createAnimal(animal) {
     const div = document.createElement('div');
@@ -14,6 +14,8 @@ export default function fetchAnimais(url, target) {
 
   const numerosGrid = document.querySelector(target);
   function preencherAnimais(animal) {
+    // Sem o container de números na página, não há onde inserir os dados.
+    if (!numerosGrid) return;
     const divAnimal = createAnimal(animal);
     numerosGrid.appendChild(divAnimal);
   }
@@ -32,7 +34,7 @@ export default function fetchAnimais(url, target) {
       animaisJson.forEach((animal) => preencherAnimais(animal));
       animaAnimaisNumero();
     } catch (erro) {
-      console.log(erro);
+      console.error(erro);
     }
   }
 

@@ -1,3 +1,6 @@
+// Funcionamento: marca o horário de contato como aberto quando o dia e a
+// hora atuais estão dentro do expediente (data-semana e data-horario).
+// O -3 converte UTC para o horário de Brasília (UTC-3).
 export default class Funcionamento {
   constructor(funcionamento, activeClass) {
     this.funcionamento = document.querySelector(funcionamento);

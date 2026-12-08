@@ -1,4 +1,4 @@
-// Essa função cria um menu para tela touch ao clicar em SOBRE
+// Menu mobile: o botão Menu abre/fecha a lista em telas de até 700px.
 import outsideClick from './outsiseClick.js';
 
 export default class initMenuMobile {

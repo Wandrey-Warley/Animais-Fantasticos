@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cronometro</title>
+    <meta name="description" content="Cronômetro — exercício: inicie, pause e resete (duplo clique em pausar).">
+    <title>Cronômetro</title>
 </head>
 <body>
     <div>
@@ -14,6 +15,7 @@
             <button class="pause">Pause/Reset</button>
             <span   class="cronometro" ></span>
         </div>
+    </div>
     <script>
         // Mude a cor da tela para azul e depois para vermelho a cada 2s.
             // setInterval(() => {
@@ -30,7 +32,7 @@
         // iniciar, pausar e resetar (duplo clique no pausar).
         const button1 = document.querySelector('.start');
         const button2 = document.querySelector('.pause');
-        const tempo   = document.querySelector('span');
+        const tempo   = document.querySelector('.cronometro');
         let i = 0, timer;
 
         button1.addEventListener('click', onClickStart);
@@ -42,6 +44,8 @@
         }
 
         function onClickStart(){
+            // Sem limpar antes, um 2º clique em Start empilhava intervalos.
+            clearInterval(timer);
             timer = setInterval( cronometro, 200);
             tempo.style.border = '2px solid green';
             tempo.style.padding = '5px';
@@ -49,7 +53,6 @@
             button1.setAttribute('disabled', '');
         }
         function onClickPause(){
-            console.log('Pause');
             clearInterval(timer);
             button1.removeAttribute('disabled', '');
 

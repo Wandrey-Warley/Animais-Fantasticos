@@ -1,3 +1,5 @@
+// Slide arrastável (mouse e toque) + SlideNav, que adiciona setas e
+// controles por miniatura. O slide ativo é o do meio (escala 1, opaco).
 export class Slide {
   constructor(slide, wrapper) {
     this.slide = document.querySelector(slide);
@@ -42,8 +44,8 @@ export class Slide {
   }
 
   onEnd(event) {
-    const movetype = (event.type === 'mouseup') ? 'mousemove' : 'touchmove';
-    this.wrapper.removeEventListener(movetype, this.onMove);
+    const moveType = (event.type === 'mouseup') ? 'mousemove' : 'touchmove';
+    this.wrapper.removeEventListener(moveType, this.onMove);
     this.dist.finalPosition = this.dist.movePosition;
     this.transition(true);
     this.changeSlideOnEnd();

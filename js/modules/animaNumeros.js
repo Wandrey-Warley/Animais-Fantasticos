@@ -1,14 +1,16 @@
 export default class AnimaNumeros {
-  constructor(numeros, observertarget, observerClass) {
+  // numeros: seletor dos números a animar; observerTarget: seção observada;
+  // observerClass: classe que dispara a animação quando entra na seção.
+  constructor(numeros, observerTarget, observerClass) {
     this.numeros = document.querySelectorAll(numeros);
-    this.observertarget = document.querySelector(observertarget);
+    this.observerTarget = document.querySelector(observerTarget);
     this.observerClass = observerClass;
 
     this.handleMutation = this.handleMutation.bind(this);
   }
 
   // Recebe um elemento do dom com numero em seu texto e incrementa para dar a animação
-  static incremetarNumero(numero) {
+  static incrementarNumero(numero) {
     const total = +numero.innerText;
     const incremento = Math.floor(total / 100);
     let start = 0;
@@ -26,7 +28,7 @@ export default class AnimaNumeros {
   // Ativa incrementar número para cada
   // número selecionado do dom
   animaNumeros() {
-    this.numeros.forEach((numero) => this.constructor.incremetarNumero(numero));
+    this.numeros.forEach((numero) => this.constructor.incrementarNumero(numero));
   }
 
   // A função ira executar a animação dos numeros, somente se existir a class ativo
@@ -41,11 +43,11 @@ export default class AnimaNumeros {
     // cria um objeto observador com 'new MutationObserver(função callback);
     this.observer = new MutationObserver(this.handleMutation);
     // Observer vai observar os atributos do target, que é a section
-    this.observer.observe(this.observertarget, { attributes: true });
+    this.observer.observe(this.observerTarget, { attributes: true });
   }
 
   init() {
-    if (this.numeros.length && this.observertarget) {
+    if (this.numeros.length && this.observerTarget) {
       this.addMutationObserver();
     }
     return this;

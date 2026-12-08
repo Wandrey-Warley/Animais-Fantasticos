@@ -1,3 +1,5 @@
+/* Caixa da tooltip criada por js/modules/tooltip.js (segue o mouse
+   sobre o mapa, com o texto do aria-label do elemento). */
 .tooltip{
     position: absolute;
     z-index: 500;

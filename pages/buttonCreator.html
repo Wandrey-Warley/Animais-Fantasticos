@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Button Creator — exercício: monte um botão ajustando texto, cores, tamanho e fonte, e veja o CSS gerado.">
     <title>Button Creator</title>
 </head>
 <body>
@@ -19,7 +20,7 @@
             <label for="height">Height</label>
             <input type="range" name="height" id="height" min="0" max="400">
             <label for="width">Width</label>
-            <input type="range" name="width" id="height" min="0" max="400">
+            <input type="range" name="width" id="width" min="0" max="400">
             <label for="border">Border</label>
             <input type="text" name="border" id="border">
             <label for="borderRadius">Border-radius</label>
@@ -99,11 +100,7 @@
                 this.element.style.borderRadius= value + 'px';
             },
             height(value){
-                console.log(value);
                 this.element.style.height = value + 'px';
-            },
-            width(value){
-                this.element.style.width = value + 'px';
             },
             width(value){
                 this.element.style.width = value + 'px';
@@ -137,8 +134,11 @@
             const properties = Object.keys(localStorage);
 
             properties.forEach((propertie) => {
-                handleStyle[propertie](localStorage[propertie]);
-                controles.elements[propertie].value = localStorage[propertie];
+                // Só aplica chaves que este exercício conhece e que existem no form.
+                if (handleStyle[propertie] && controles.elements[propertie]) {
+                  handleStyle[propertie](localStorage[propertie]);
+                  controles.elements[propertie].value = localStorage[propertie];
+                }
             });
             showCss();
         };
